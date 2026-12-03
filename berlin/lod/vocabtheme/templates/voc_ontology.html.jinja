@@ -155,6 +155,14 @@
         {% endif %}
       {% endblock property_list %}
 
+      {# extensions can define their own types to list -
+        remember to remove them from other_list by adding
+        a filters there
+      #}
+      {% block additional_lists %}
+      {% endblock additional_lists %}
+
+      {# everything that isn't in class, property or additional #}
       {% block other_list %}
         {% set other_query = '''
           SELECT ?term ?type
